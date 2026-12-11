@@ -21,6 +21,8 @@
     "axios": "^1.22.0",
     "bcryptjs": "^3.0.3",
     "dotenv-cli": "^11.1.0",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.90.0",
     "next": "^16.5.1",
     "postcss": "^8.5.34",
     "prisma": "^8.0.0-rc.42",
