@@ -31,16 +31,16 @@ export async function GET(request: NextRequest) {
     });
 
     const ranking = schools
-      .map((school) => ({
+      .map((school: any) => ({
         schoolId: school.id,
         schoolName: school.name,
         schoolNumber: school.number,
-        totalPoints: school.works.reduce((sum, work) => sum + work.type.points, 0),
+        totalPoints: school.works.reduce((sum: number, work: any) => sum + work.type.points, 0),
         approvedWorks: school.works.length,
       }))
-      .sort((a, b) => b.totalPoints - a.totalPoints)
+      .sort((a: any, b: any) => b.totalPoints - a.totalPoints)
       .slice(0, 10)
-      .map((item, index) => ({
+      .map((item: any, index: number) => ({
         ...item,
         rank: index + 1,
       }));

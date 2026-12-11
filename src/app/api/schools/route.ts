@@ -16,9 +16,9 @@ export async function GET() {
       },
     });
 
-    const schoolsWithStats = schools.map((school) => ({
+    const schoolsWithStats = schools.map((school: any) => ({
       ...school,
-      totalPoints: school.works.reduce((sum, work) => sum + work.type.points, 0),
+      totalPoints: school.works.reduce((sum: number, work: any) => sum + work.type.points, 0),
       approvedWorksCount: school.works.length,
     }));
 

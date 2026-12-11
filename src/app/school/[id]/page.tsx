@@ -41,8 +41,8 @@ export default function SchoolDetailPage({ params }: { params: { id: string } })
     );
   }
 
-  const totalPoints = school.works?.reduce(
-    (sum: number, w: Work) => sum + w.type?.points || 0,
+  const totalPoints = (school as any).works?.reduce(
+    (sum: number, w: Work) => sum + (w.type?.points || 0),
     0
   ) || 0;
 
@@ -69,13 +69,13 @@ export default function SchoolDetailPage({ params }: { params: { id: string } })
             <div className="text-center">
               <p className="text-gray-600">Tasdiqlangan Ishlar</p>
               <p className="text-2xl font-bold text-green-600">
-                {school.works?.length || 0}
+                {(school as any).works?.length || 0}
               </p>
             </div>
             <div className="text-center">
               <p className="text-gray-600">Obodonlashtirish</p>
               <p className="text-2xl font-bold text-green-600">
-                {school.works?.filter(w => w.type?.name.includes('Obodon')).length || 0}
+                {(school as any).works?.filter((w: any) => w.type?.name.includes('Obodon')).length || 0}
               </p>
             </div>
           </div>
@@ -83,9 +83,9 @@ export default function SchoolDetailPage({ params }: { params: { id: string } })
 
         <div className="card">
           <h2 className="text-2xl font-bold mb-4">Oxirgi Ishlar</h2>
-          {school.works?.length ? (
+          {(school as any).works?.length ? (
             <div className="space-y-4">
-              {school.works.map((work: Work) => (
+              {(school as any).works.map((work: Work) => (
                 <div key={work.id} className="border-l-4 border-green-600 pl-4 py-2">
                   <p className="font-semibold">{work.title}</p>
                   <p className="text-sm text-gray-600">{work.description}</p>
