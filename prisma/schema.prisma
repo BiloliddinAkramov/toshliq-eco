@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id    Int     @id @default(autoincrement())
+  login String  @unique
+  passwordHash String
+  createdAt DateTime @default(now())
+
+  @@map("admins")
+}
+
+model School {
+  id        Int     @id @default(autoincrement())
+  name      String
+  number    Int
+  address   String
+  logoUrl   String?
+  accessCode String @unique @default(cuid())
+  isActive  Boolean @default(true)
+  createdAt DateTime @default(now())
+
+  works Work[]
+
+  @@map("schools")
+}
+
+model WorkType {
+  id    Int     @id @default(autoincrement())
+  name  String
+  points Int
+  icon  String? // emoji yoki icon nom
+  createdAt DateTime @default(now())
+
+  works Work[]
+
+  @@map("work_types")
+}
+
+model Work {
+  id          Int     @id @default(autoincrement())
+  schoolId    Int
+  typeId      Int
+  title       String
+  description String
+  workDate    DateTime
+  status      String  @default("pending") // pending, approved, rejected
+  rejectReason String?
+  createdAt   DateTime @default(now())
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  type   WorkType @relation(fields: [typeId], references: [id])
+  images WorkImage[]
+
+  @@map("works")
+}
+
+model WorkImage {
+  id      Int     @id @default(autoincrement())
+  workId  Int
+  imageUrl String
+
+  work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
+
+  @@map("work_images")
+}

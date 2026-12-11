@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+*.log
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.pem
+dist
+build
+.turbo
+.vercel
+prisma/migrations
